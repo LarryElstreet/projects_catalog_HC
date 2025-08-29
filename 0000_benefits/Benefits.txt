@@ -1,0 +1,25 @@
+1.Receive file from FBG. (Eg. "6-2024 Corporate - Commercial Invoice from FBG 1.xlsx") 
+2.Save file under predeterminded destination replacing each time file named "2024 Corporate - Commercial Invoice from FBG.xlsx", so there is only 1 file named this way under specified folder.
+3.Open program named "formating_sheet_name.py" and Run. Wait few seconds till the program ends.
+4.Open program named "melting_table_name.py" and Run. Wait few seconds till the program ends.
+5.A file will be created in the same folder named "tall_tablet.xlsx" containing a database created based on the FBG file. 
+6.Open file "Benefits_main_v2_2.xlsx" where all information is condensed. 
+7.Go to "raw_FBG" sheet on "Benefits_main_v2_2.xlsx" file
+8.Open "tall_tablet.xlsx" and copy all the table including headers. 
+9.Paste on cell A1 in "raw_FBG" sheet on "Benefits_main_v2_2.xlsx" file and paste as values.
+10.Select column A and replace "-" for "" (nothing). 
+11.Copy table (Columns A:H) and replace data contained in Columns S:Z. Paste as values again. Then from table contained in columns S:Z, delete records from "Voluntary plan". When records (not rows) have been deleted, it is time to refresh pivot tables. 
+12.Refresh all pivot tables. 
+13.Remember to delete all records on every single table you update or paste information. Table in columns S:C can have blank rows within the data if you delete the voluntary plan rows in the same sheet, you can just open a blank file and do the filter and paste to keep consistency.
+14.Go to "Blend" sheet and refresh pivot table. 
+14.You will find 2 filter slicers, this is for the reason on how is data being grouped. Contract is used based on the contract, not the sheet, so "Voluntary and all sheet" live together in this filter, avoiding duplication of names but for the benefit period.
+15.Filter "SheetName" will show data by contract, but only the data by sheet as received by FBG, so if you select a filter from "SheetName" it won´t show voluntary records unless you go to the "voluntary" sheet. (any questions on these two filters, let me know)
+16.Noticed there is a Blank option on filter "Contract". The people appearing there are the ones who have data on Voluntary assigned to a contract, but do not have a record on the sheet of the contract.
+17.Update "Contribution Report" BAU, just as you used to do.
+18.So you do not have to mess with the data field of the pivot table, I added a filter named "Valid", it won´t take Blanks but only the records showing a "Yes", this formula is on "raw_FBG" sheet, column "J". Columns I, J, and K contain formulas. Make sure all records have formulas. Populated 60K rows, it will be necessary only if it contains more records than those.
+19.Whenever are changes on how any location (contract) contributes, update "Empyer_Contr" sheet. This sheet contains one row for each location_code (Salesforce), I would recommend to create something similar and standardize by location, for each benefit such as "Medical, Dental, Vision, Insurance, etc. This is a good way to keep consistency on how much is paid by employeer and have this accurate.
+20."Matriz_rates" sheet summarizes the Benefit Matrix, so if any plan is added to the company, just add one row for each plan, each type (employee+spouse, etc), column A is not used but for understand what type of benefit is the row. 
+21."Employer Contributions Table" sheet is not in use, but I kept it to when developing the updates, so it is up to you if you keep it. it is similar to "Empyer_Contr", however, again, just if we create one containing all data, we can be on the safe side from now on.
+
+
+
